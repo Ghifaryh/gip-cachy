@@ -9,8 +9,8 @@
 
 hl.monitor({
 	output = "eDP-1",
-	mode = "2880x1800@60",
-	-- mode = "2880x1800@90",
+	-- mode = "2880x1800@60",
+	mode = "2880x1800@90",
 	position = "0x0",
 	scale = "1.5",
 })
@@ -52,7 +52,7 @@ hl.on("hyprland.start", function()
 	-- UI, Notifications, and Daemons
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
 	-- hl.exec_cmd("waybar")
-	hl.exec_cmd("hypridle")
+	-- hl.exec_cmd("hypridle")
 	-- hl.exec_cmd("swayosd-server")
 	-- hl.exec_cmd("swayosd-server --top-margin 0.92")
 	-- hl.exec_cmd("swaync")
