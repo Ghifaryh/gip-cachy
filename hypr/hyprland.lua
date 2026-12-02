@@ -98,6 +98,61 @@ hl.env("QT_SCALE_FACTOR", "1")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
+local function get_noctalia_borders()
+	local home = os.getenv("HOME") or "/home/gip"
+	local active = "rgba(e3c46dee)"
+	local inactive = "rgba(4c4639aa)"
+
+	local sf = io.open(home .. "/.local/state/noctalia/settings.toml", "r")
+	if not sf then
+		return active, inactive
+	end
+	local stext = sf:read("*a")
+	sf:close()
+
+	local theme_block = stext:match("%[theme%](.-)\n%[") or stext:match("%[theme%](.*)") or ""
+	local source = theme_block:match('source%s*=%s*"([^"]+)"')
+	local mode = theme_block:match('mode%s*=%s*"([^"]+)"') or "dark"
+
+	local palette_path
+	if source == "custom" then
+		local name = theme_block:match('custom_palette%s*=%s*"([^"]+)"')
+		if name then
+			palette_path = home .. "/.config/noctalia/palettes/" .. name .. ".json"
+		end
+	elseif source == "community" then
+		local name = theme_block:match('community_palette%s*=%s*"([^"]+)"')
+		if name then
+			palette_path = home .. "/.local/state/noctalia/community-palettes/" .. name .. ".json"
+		end
+	end
+
+	if not palette_path then
+		return active, inactive
+	end
+	local pf = io.open(palette_path, "r")
+	if not pf then
+		return active, inactive
+	end
+	local ptext = pf:read("*a")
+	pf:close()
+
+	local mode_block = ptext:match('"' .. mode .. '"%s*:%s*(%b{})') or ptext
+	local primary = mode_block:match('"primary"%s*:%s*"#([%x]+)"')
+	local tertiary = mode_block:match('"tertiary"%s*:%s*"#([%x]+)"')
+	local outline = mode_block:match('"outline_variant"%s*:%s*"#([%x]+)"')
+
+	if primary then
+		active = "rgba(" .. primary .. "ee)"
+	end
+	if outline then
+		inactive = "rgba(" .. outline .. "aa)"
+	end
+	return active, inactive
+end
+
+local noctalia_active_border, noctalia_inactive_border = get_noctalia_borders()
+
 -- Core Compositor Settings
 hl.config({
 	xwayland = {
@@ -119,8 +174,10 @@ hl.config({
 		gaps_out = { top = 3, right = 4, bottom = 4, left = 4 },
 		border_size = 2,
 		col = {
-			active_border = "rgba(ceb9e8ee)",
-			inactive_border = "rgba(91b987aa)",
+			-- active_border = "rgba(ceb9e8ee)",
+			-- inactive_border = "rgba(91b987aa)",
+			active_border = noctalia_active_border,
+			inactive_border = noctalia_inactive_border,
 		},
 		resize_on_border = true,
 		allow_tearing = false,
@@ -214,11 +271,24 @@ hl.window_rule({
 	match = {
 		fullscreen = true,
 	},
-	border_size = 0,
+	rounding = 0,
+})
+
+hl.window_rule({
+	name = "multi-window-rounding",
+	match = {
+		float = false,
+		workspace = "w[tv2-99]",
+	},
 	rounding = 0,
 })
 
 hl.config({
+	render = {
+		direct_scanout = 0,
+		cm_enabled = false,
+		cm_auto_hdr = 0,
+	},
 	dwindle = {
 		preserve_split = true,
 		smart_split = false,
@@ -380,13 +450,13 @@ hl.bind(
 
 -- --- WINDOW MANAGEMENT & LAYOUTS ---
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle", layout_aware = true }))
-hl.bind(mainMod .. " + ALT + F", function()
+hl.bind(mainMod .. " + SHIFT + F", function()
 	hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
 	hl.dispatch(hl.dsp.window.resize({ x = 1600, y = 1000, relative = false }))
 	hl.dispatch(hl.dsp.window.center())
 end)
 
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + C", hl.dsp.window.center())
 
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -696,16 +766,16 @@ hl.config({
 	group = {
 		auto_group = true,
 		col = {
-			border_active = "rgba(ceb9e8ee)",
-			border_inactive = "rgba(91b987aa)",
+			border_active = noctalia_active_border,
+			border_inactive = noctalia_inactive_border,
 		},
 		groupbar = {
 			enabled = true,
 			font_size = 10,
 			gradients = false,
 			col = {
-				active = "rgba(ceb9e8ee)",
-				inactive = "rgba(91b987aa)",
+				active = noctalia_active_border,
+				inactive = noctalia_inactive_border,
 			},
 			text_color = "rgba(dce4efff)",
 		},

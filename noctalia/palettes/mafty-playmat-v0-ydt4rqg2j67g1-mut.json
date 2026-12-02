@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "dark": {
+    "primary": "#a6a6a6",
+    "on_primary": "#221c1c",
+    "secondary": "#999999",
+    "on_secondary": "#221c1c",
+    "tertiary": "#999999",
+    "on_tertiary": "#221c1c",
+    "error": "#fd4663",
+    "on_error": "#221c1c",
+    "surface": "#211c1c",
+    "on_surface": "#f3f2f2",
+    "surface_container": "#2c2626",
+    "on_surface_variant": "#b5b0b0",
+    "outline_variant": "#706665",
+    "shadow": "#211c1c",
+    "hover": "#999999",
+    "on_hover": "#221c1c",
+    "terminal": {
+      "normal": {
+        "black": "#2c2626",
+        "red": "#fd4663",
+        "green": "#a6a6a6",
+        "yellow": "#848484",
+        "blue": "#c5c4c4",
+        "magenta": "#ececec",
+        "cyan": "#949494",
+        "white": "#b5b0b0"
+      },
+      "bright": {
+        "black": "#6d6666",
+        "red": "#ff6a7b",
+        "green": "#b5b6b7",
+        "yellow": "#939494",
+        "blue": "#d5d5d5",
+        "magenta": "#fcfefe",
+        "cyan": "#a3a4a4",
+        "white": "#f3f2f2"
+      },
+      "foreground": "#f3f2f2",
+      "background": "#211c1c",
+      "cursor": "#f3f2f2",
+      "cursor_text": "#211c1c",
+      "selection_fg": "#b5b0b0",
+      "selection_bg": "#2c2626"
+    }
+  },
+  "light": {
+    "primary": "#090909",
+    "on_primary": "#fafafa",
+    "secondary": "#090909",
+    "on_secondary": "#fafafa",
+    "tertiary": "#090909",
+    "on_tertiary": "#fafafa",
+    "error": "#fd4663",
+    "on_error": "#252525",
+    "surface": "#e6e6e6",
+    "on_surface": "#1a1919",
+    "surface_container": "#dbdbdb",
+    "on_surface_variant": "#575253",
+    "outline_variant": "#888283",
+    "shadow": "#cfc9c9",
+    "hover": "#090909",
+    "on_hover": "#fafafa",
+    "terminal": {
+      "normal": {
+        "black": "#c7c7c7",
+        "red": "#cf0040",
+        "green": "#131313",
+        "yellow": "#353434",
+        "blue": "#5a5959",
+        "magenta": "#020303",
+        "cyan": "#696767",
+        "white": "#575253"
+      },
+      "bright": {
+        "black": "#8a8282",
+        "red": "#b40036",
+        "green": "#000000",
+        "yellow": "#282727",
+        "blue": "#4b4b4b",
+        "magenta": "#000000",
+        "cyan": "#5f5d5e",
+        "white": "#1a1919"
+      },
+      "foreground": "#1a1919",
+      "background": "#e6e6e6",
+      "cursor": "#1a1919",
+      "cursor_text": "#e6e6e6",
+      "selection_fg": "#575253",
+      "selection_bg": "#c7c7c7"
+    }
+  }
+}
