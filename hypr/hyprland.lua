@@ -313,6 +313,7 @@ hl.config({
 		mouse_move_enables_dpms = true,
 		key_press_enables_dpms = true,
 		always_follow_on_dnd = true,
+		focus_on_activate = true,
 	},
 })
 
@@ -642,27 +643,54 @@ hl.window_rule({
 
 hl.window_rule({
 	name = "bitwarden-float",
-	match = { class = "^brave-nngceckbapebfimnlniiiahkandclblb-Default$" },
+	match = {
+		initial_class = "^brave-nngceckbapebfimnlniiiahkandclblb-Default$",
+	},
 	float = true,
 	center = true,
-	pin = true,
 	dim_around = true,
 	stay_focused = true,
+	no_initial_focus = false,
 	size = "480 700",
 })
 
+-- brave login pupups
+-- 1. Catch new Brave popup windows at birth (initialTitle is "Untitled - Brave")
 hl.window_rule({
-	name = "browser-login-popups",
+	name = "browser-login-popups-birth",
+	match = {
+		initial_class = "^(brave-browser.*|Brave-browser.*)$",
+		initial_title = "^Untitled - Brave$",
+	},
+	float = true,
+	center = true,
+	size = { 500, 700 },
+})
+
+-- 2. Dynamic rule once the page title updates to Sign in / Log in / OAuth
+hl.window_rule({
+	name = "browser-login-popups-active",
 	match = {
 		class = "^(brave-browser.*|Brave-browser.*)$",
 		title = "^.*(Sign in|Log in|Authorize|Authentication|Connect|OAuth).*$",
 	},
-	float = true,
-	center = true,
 	stay_focused = true,
 	dim_around = true,
-	size = "500 700",
 })
+
+-- 3. Native Lua fallback: float & center if a Brave window changes title to Sign in after creation
+hl.on("window.title", function(w)
+	if
+		w ~= nil
+		and w.class:match("^[Bb]rave%-browser")
+		and w.title:match("Sign in|Log in|Authorize|Authentication|Connect|OAuth")
+	then
+		hl.dispatch(hl.dsp.window.float({ action = "set" }))
+		hl.dispatch(hl.dsp.window.resize({ exact = true, x = 500, y = 700 }))
+		hl.dispatch(hl.dsp.window.center())
+	end
+end)
+--
 
 hl.window_rule({
 	name = "firefox-no-blur",

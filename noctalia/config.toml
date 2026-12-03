@@ -310,7 +310,7 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     timeout = 180.0
 
     [idle.behavior.lock-and-suspend]
-    action = "lock_and_suspend"
+    action = "suspend"
     enabled = true
     timeout = 600.0
 
