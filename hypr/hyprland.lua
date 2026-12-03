@@ -47,21 +47,14 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
 	-- Launch KDE Polkit Agent in background
-	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1 &")
+	-- hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1 &")
 
 	-- UI, Notifications, and Daemons
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
-	-- hl.exec_cmd("waybar")
-	-- hl.exec_cmd("hypridle")
-	-- hl.exec_cmd("swayosd-server")
-	-- hl.exec_cmd("swayosd-server --top-margin 0.92")
-	-- hl.exec_cmd("swaync")
+	hl.exec_cmd("/home/gip/.config/hypr/scripts/set-refresh.sh")
 	hl.exec_cmd("sleep 2 && noctalia")
-	-- hl.exec_cmd("swww-daemon || awww-daemon")
-	-- hl.exec_cmd("sleep 0.5 && (swww restore || awww restore)")
 	hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 500 store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 100 store")
-	-- hl.exec_cmd("easyeffects --gapplication-service")
 end)
 
 --############################
@@ -419,14 +412,14 @@ hl.bind(
 	)
 )
 
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(noctalia .. "panel-toggle clipboard"))
-hl.bind(
-	mainMod .. " + ALT + V",
-	hl.dsp.exec_cmd(
-		'bash -c "cliphist list | rofi -dmenu -theme $HOME/.config/rofi/launchers/type-6/style-1.rasi | cliphist decode | wl-copy && wtype -M ctrl v"'
-	)
-)
+-- hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctalia .. "panel-toggle clipboard"))
+-- hl.bind(
+-- 	mainMod .. " + ALT + V",
+-- 	hl.dsp.exec_cmd(
+-- 		'bash -c "cliphist list | rofi -dmenu -theme $HOME/.config/rofi/launchers/type-6/style-1.rasi | cliphist decode | wl-copy && wtype -M ctrl v"'
+-- 	)
+-- )
 
 hl.bind(
 	"SHIFT + Print",
@@ -441,7 +434,7 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.window.cycle_next({ next = false }))
 hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center"))
 
 -- --- SESSION & POWER CONTROLS ---
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/lock-oled.sh"))
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd(noctalia .. "panel-toggle session"))
 -- hl.bind(mainMod .. " + ALT + ESCAPE", hl.dsp.exec_cmd("pkill wlogout || wlogout"))
 hl.bind(
