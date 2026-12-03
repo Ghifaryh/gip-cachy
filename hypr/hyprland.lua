@@ -641,17 +641,26 @@ hl.window_rule({
 	move = "1570 850",
 })
 
+-- bitwarden popups brave
+-- 1. Catch Bitwarden popup at birth (float, size, center)
 hl.window_rule({
-	name = "bitwarden-float",
+	name = "bitwarden-popup-birth",
 	match = {
 		initial_class = "^brave-nngceckbapebfimnlniiiahkandclblb-Default$",
 	},
 	float = true,
 	center = true,
-	dim_around = true,
+	size = { 480, 700 },
+})
+
+-- 2. Keep focus and dim background once active
+hl.window_rule({
+	name = "bitwarden-popup-active",
+	match = {
+		class = "^brave-nngceckbapebfimnlniiiahkandclblb-Default$",
+	},
 	stay_focused = true,
-	no_initial_focus = false,
-	size = "480 700",
+	dim_around = true,
 })
 
 -- brave login pupups
