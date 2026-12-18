@@ -1,9 +1,8 @@
 config_version = 20
 
 [bar.main]
-center = [ "media", "active_window" ]
 end = [ "tray", "notifications", "wallpaper", "pssn_vpn", "network", "status", "bluetooth", "volume", "battery", "session" ]
-margin_ends = 530
+margin_ends = 500
 start = [ "launcher", "workspaces", "clock", "k4n4t4/hypr-submap:hypr-submap", "date" ]
 thickness = 30
 
@@ -267,7 +266,7 @@ scale = 0.8500000000000001
 custom_image = "/home/gip/dotfiles/noctalia/Mafty-new-new.svg"
 
 [widget.media]
-max_length = 275
+max_length = 260
 
 [widget.pssn_vpn]
 glyph = ""
