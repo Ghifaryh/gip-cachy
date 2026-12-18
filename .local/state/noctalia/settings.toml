@@ -1,0 +1,290 @@
+config_version = 20
+
+[bar.main]
+center = [ "media", "active_window" ]
+end = [ "tray", "notifications", "wallpaper", "pssn_vpn", "network", "status", "bluetooth", "volume", "battery", "session" ]
+margin_ends = 530
+start = [ "launcher", "workspaces", "clock", "k4n4t4/hypr-submap:hypr-submap", "date" ]
+thickness = 30
+
+    [bar.main.monitor.HDMI-A-1]
+    enabled = false
+    end = [
+        "tray",
+        "notifications",
+        "wallpaper",
+        "pssn_vpn",
+        "network",
+        "status",
+        "bluetooth",
+        "volume",
+        "battery",
+        "session"
+    ]
+
+[battery]
+warning_threshold = 30
+
+[calendar]
+enabled = true
+
+    [calendar.account.main_google]
+    name = "Ghifary"
+    type = "google"
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[dock]
+active_monitor_only = true
+launcher_position = "none"
+pinned = [ "com.mitchellh.ghostty", "cursor", "brave-browser", "zen" ]
+reserve_space = false
+shadow = false
+smart_auto_hide = true
+
+    [dock.monitor.HDMI-A-1]
+    enabled = false
+    launcher_custom_image = "/home/gip/.config/noctalia/Mafty-new-new.svg"
+    launcher_position = "none"
+
+[hooks]
+battery_charging = "/home/gip/.config/hypr/scripts/set-refresh.sh"
+battery_discharging = "/home/gip/.config/hypr/scripts/set-refresh.sh"
+battery_plugged = "/home/gip/.config/hypr/scripts/set-refresh.sh"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 180.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "suspend"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 210.0
+
+[lockscreen]
+edge_smoothness = 0.19999999552965164
+enabled = true
+fingerprint = false
+monitors = [ "eDP-1" ]
+transition = [ "fade" ]
+transition_duration = 500
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 960.0
+    cy = 1018.0
+    output = "eDP-1"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = false
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 960.0
+    cy = 330.75
+    output = "eDP-1"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 960.0
+    cy = 613.0
+    output = "eDP-1"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "calendar"
+
+[notification]
+monitors = [ "eDP-1" ]
+
+[plugin_settings."weinguyen/shell-command"]
+snippets = [ "/home/gip/.config/hypr/scripts/toggle-pssnvpn.sh status" ]
+
+[plugins]
+auto_update = "official"
+enabled = [
+    "oldirtty/color_picker",
+    "k4n4t4/hypr-submap",
+    "syaikhu/hypr-cheatsheet",
+    "davemhammer/tailscale",
+    "nocode-96/cmd-runner"
+]
+
+    [[plugins.source]]
+    enabled = false
+    kind = "path"
+    location = "~/.config/noctalia/plugins"
+    name = "local"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+[theme]
+builtin = "Nord"
+community_palette = "Seoul256 Soft"
+custom_palette = "mafty-playmat-v0-ydt4rqg2j67g1-mc"
+mode = "dark"
+source = "custom"
+wallpaper_scheme = "m3-content"
+
+[wallpaper]
+directory = "/mnt/shared/Wallpaper"
+enabled = true
+fill_mode = "crop"
+
+    [wallpaper.default]
+    path = "/mnt/shared/Wallpaper/HXpdmwZa0AEtvf1.jpeg"
+
+    [wallpaper.last]
+    path = "/mnt/shared/Wallpaper/HXpdmwZa0AEtvf1.jpeg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/mnt/shared/Wallpaper/HXpdmwZa0AEtvf1.jpeg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/mnt/shared/Wallpaper/HXpdmwZa0AEtvf1.jpeg"
+
+[weather]
+enabled = false
+
+[widget.active_window]
+enabled = false
+font_scale = 0.8
+
+[widget.clock]
+font_scale = 0.9
+
+[widget.date]
+format = "{:%a, %B %d}"
+scale = 0.8500000000000001
+
+[widget.launcher]
+custom_image = "/home/gip/dotfiles/noctalia/Mafty-new-new.svg"
+
+[widget.media]
+max_length = 275
+
+[widget.pssn_vpn]
+glyph = ""
+label = "󰖂"
+scale = 1.05
+tooltip = "PSSN VPN"
+type = "custom_button"
+
+    [widget.pssn_vpn.actions]
+    left = "exec /home/gip/.config/hypr/scripts/toggle-pssnvpn.sh"
+    right = "exec /home/gip/.config/hypr/scripts/toggle-pssnvpn.sh status"
+
+[widget.status]
+enable_scroll = false
+scale = 0.8
+show_counts = false
+type = "davemhammer/tailscale:status"
+
+[widget.wallpaper]
+enabled = false
