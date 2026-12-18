@@ -434,7 +434,8 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.window.cycle_next({ next = false }))
 hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center"))
 
 -- --- SESSION & POWER CONTROLS ---
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/lock-oled.sh"))
+-- hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/lock-oled.sh"))
+hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/lock-oled.sh"))
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd(noctalia .. "panel-toggle session"))
 -- hl.bind(mainMod .. " + ALT + ESCAPE", hl.dsp.exec_cmd("pkill wlogout || wlogout"))
 hl.bind(
@@ -552,18 +553,18 @@ end)
 -- 	on_created_empty = terminal .. " tmux",
 -- })
 
-for i = 1, 5 do
+for i = 1, 6 do
 	hl.workspace_rule({
 		workspace = tostring(i),
 		monitor = "eDP-1",
 	})
 end
 
-for i = 6, 10 do
+for i = 7, 10 do
 	hl.workspace_rule({
 		workspace = tostring(i),
 		monitor = "HDMI-A-1",
-		default = (i == 6),
+		default = (i == 7),
 	})
 end
 
@@ -610,15 +611,25 @@ hl.window_rule({
 	move = "1380 830",
 })
 
+-- hl.window_rule({
+-- 	name = "brave-youtube-pip",
+-- 	match = { title = "^Picture in picture$" },
+-- 	float = true,
+-- 	pin = true,
+-- 	animation = "none",
+-- 	size = "530 300",
+-- 	move = "1380 885",
+-- })
+
 hl.window_rule({
 	name = "brave-youtube-pip",
 	match = { title = "^Picture in picture$" },
 	float = true,
 	pin = true,
+	keep_aspect_ratio = true,
 	animation = "none",
-	size = "530 300",
-	-- size = "unset 300",
-	move = "1380 885",
+	max_size = "540 540",
+	move = "(monitor_w-window_w-20) (monitor_h-window_h-20)",
 })
 
 hl.window_rule({
@@ -634,26 +645,18 @@ hl.window_rule({
 	move = "1570 850",
 })
 
--- bitwarden popups brave
--- 1. Catch Bitwarden popup at birth (float, size, center)
+-- Bitwarden: keyboard-first popup
 hl.window_rule({
-	name = "bitwarden-popup-birth",
+	name = "bitwarden-popup",
 	match = {
-		initial_class = "^brave-nngceckbapebfimnlniiiahkandclblb-Default$",
+		class = "^brave-nngceckbapebfimnlniiiahkandclblb-Default$",
 	},
 	float = true,
 	center = true,
 	size = { 480, 700 },
-})
-
--- 2. Keep focus and dim background once active
-hl.window_rule({
-	name = "bitwarden-popup-active",
-	match = {
-		class = "^brave-nngceckbapebfimnlniiiahkandclblb-Default$",
-	},
-	stay_focused = true,
 	dim_around = true,
+	stay_focused = true,
+	focus_on_activate = true,
 })
 
 -- brave login pupups
@@ -719,17 +722,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "pavucontrol-portal-float",
-	match = { class = "^(org.pulseaudio.pavucontrol|xdg-desktop-portal-gtk)$" },
-	float = true,
-	size = "900 600",
-	center = true,
-	pin = true,
-	dim_around = true,
-	stay_focused = true,
-})
-
-hl.window_rule({
 	name = "polkit-agent-float",
 	-- match = { class = "^(polkit-gnome-authentication-agent-1|hyprpolkitagent)$" },
 	match = { class = "^(polkit-gnome-authentication-agent-1|hyprpolkitagent|polkit-kde-authentication-agent-1)$" },
@@ -778,6 +770,28 @@ hl.window_rule({
 	float = true,
 	size = "1200 800",
 	center = true,
+})
+
+hl.window_rule({
+	name = "pavucontrol-float",
+	match = { class = "^org\\.pulseaudio\\.pavucontrol$" },
+	float = true,
+	size = "900 600",
+	center = true,
+	pin = true,
+	dim_around = true,
+	stay_focused = true,
+})
+
+-- XDG Desktop Portal GTK dialogs
+hl.window_rule({
+	name = "portal-gtk-dialogs",
+	match = {
+		class = "^xdg-desktop-portal-gtk$",
+	},
+	float = true,
+	center = true,
+	focus_on_activate = true,
 })
 
 for i = 6, 10 do
