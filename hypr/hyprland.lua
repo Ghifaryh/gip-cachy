@@ -293,6 +293,25 @@ hl.config({
 	},
 })
 
+-- Smart gaps: external monitor, workspaces 7-10
+-- Single tiled window: completely fill available workspace
+hl.workspace_rule({
+	workspace = "r[7-10] w[tv1]",
+	gaps_in = 0,
+	gaps_out = 0,
+})
+
+-- Remove border and rounding for single-window mode
+hl.window_rule({
+	name = "external-single-window-no-decoration",
+	match = {
+		float = false,
+		workspace = "r[7-10] w[tv1]",
+	},
+	border_size = 0,
+	rounding = 0,
+})
+
 --###########################################
 --## MISCELLANEOUS & COMPOSITOR BEHAVIOR ###
 --###########################################
@@ -320,10 +339,17 @@ hl.config({
 		follow_mouse = 1,
 		sensitivity = 0,
 		touchpad = {
+			-- Scrolling
 			natural_scroll = true,
 			scroll_factor = 0.5,
+
+			-- Clicking
 			tap_to_click = true,
+			tap_and_drag = true,
 			clickfinger_behavior = true,
+
+			-- Palm rejection
+			disable_while_typing = true,
 		},
 	},
 })
@@ -334,6 +360,13 @@ hl.gesture({
 	action = "workspace",
 })
 
+hl.gesture({
+	fingers = 3,
+	direction = "vertical",
+	action = function()
+		hl.dispatch(hl.dsp.exec_cmd("noctalia msg window-switcher"))
+	end,
+})
 --##################
 --## HYPREXPO ######
 --##################
